@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Wisata - Indonesian Tourism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Indonesian Tourism</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="budaya.html">Kebudayaan</a></li>
+                <li><a href="wisata.html">Tempat Wisata</a></li>
+                <li><a href="hotel.html">Hotel Favorit</a></li>
+                <li><a href="transaksi.html" class="btn-nav active">Booking Wisata</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>Formulir Transaksi Wisatawan</h1>
+        <p>Lengkapi data pemesanan paket wisata atau reservasi hotel favorit Anda di bawah ini.</p>
+    </section>
+
+    <main class="container">
+        <div class="form-wrapper">
+            <form id="formTransaksi" onsubmit="prosesTransaksi(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap Wisatawan</label>
+                        <input type="text" id="nama" placeholder="Contoh: Feni Iza Tulnisa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" placeholder="nama@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="telepon">Nomor WhatsApp / Telepon</label>
+                        <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Kunjungan / Check-in</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="layanan">Pilih Paket Wisata / Reservasi Hotel</label>
+                    <select id="layanan" onchange="updateEstimasiHarga()" required>
+                        <option value="0" data-kode="" disabled selected>-- Pilih Paket Wisata atau Hotel --</option>
+                        <option value="750000" data-kode="wisata-bali">Wisata Budaya & Tari Kecak Uluwatu Bali (Rp 750.000 / orang)</option>
+                        <option value="1250000" data-kode="wisata-jogja">Paket Candi Borobudur & Tradisi Batik Jogja (Rp 1.250.000 / orang)</option>
+                        <option value="2100000" data-kode="wisata-toraja">Eksplorasi Budaya Tana Toraja & Rambu Solo' (Rp 2.100.000 / orang)</option>
+                        <option value="3500000" data-kode="wisata-bajo">Sailing Labuan Bajo & Pink Beach (Rp 3.500.000 / orang)</option>
+                        <option value="4500000" data-kode="wisata-rajaampat">Paket Eksklusif Kepulauan Raja Ampat (Rp 4.500.000 / orang)</option>
+                        <option value="1850000" data-kode="hotel-bali">Hotel: The Rose Nusa Dua Resort Bali (Rp 1.850.000 / malam)</option>
+                        <option value="950000" data-kode="hotel-jogja">Hotel: Amarta Borobudur Heritage Magelang (Rp 950.000 / malam)</option>
+                        <option value="1500000" data-kode="hotel-bajo">Hotel: Bajo Sunset Boutique Hotel Labuan Bajo (Rp 1.500.000 / malam)</option>
+                    </select>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="jumlah">Jumlah (Orang / Malam)</label>
+                        <input type="number" id="jumlah" min="1" max="30" value="1" oninput="updateEstimasiHarga()" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metode">Metode Pembayaran</label>
+                        <select id="metode" required>
+                            <option value="QRIS Instant Payment">QRIS Instant Payment</option>
+                            <option value="Transfer Bank (BCA / Mandiri / BNI)">Transfer Bank (BCA / Mandiri / BNI)</option>
+                            <option value="Kartu Kredit / Debit Visa">Kartu Kredit / Debit Visa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="live-total-box">
+                    <span>Estimasi Total Pembayaran:</span>
+                    <strong id="estimasiTotal">Rp 0</strong>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.05rem;">Konfirmasi & Proses Transaksi</button>
+            </form>
+
+            <!-- Output Bukti Transaksi dari JavaScript -->
+            <div id="hasilTransaksi" class="receipt-box"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Indonesian Tourism</strong> | Pemrograman Web 1 - Feni Iza Tulnisa ( 241011400626 ) (Teknik Informatika, Universitas Pamulang)</p>
+    </footer>
+
+    <script src="transaksi.js"></script>
+</body>
+</html>
